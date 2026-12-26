@@ -1,49 +1,173 @@
 
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>MAVI AI - Smart Assistant</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#f5f7fb;color:#172033;
+ font-family:Arial,sans-serif;
+}
+header{
+ height:72px;background:white;border-bottom:1px solid #e5eaf2;
+ display:flex;align-items:center;padding:0 18px;gap:12px;
+ position:sticky;top:0;z-index:5;
+}
+.logo{
+ width:43px;height:43px;background:#2563eb;color:white;
+ display:grid;place-items:center;border-radius:13px;
+ font-size:25px;font-weight:bold;
+}
+.brand h2{margin:0;font-size:20px}
+.brand small{color:#8490a3;font-size:11px}
+.menu{
+ margin-left:auto;border:1px solid #e5eaf2;
+ background:white;color:#334155;padding:9px 12px;
+ border-radius:10px;font-size:20px;
+}
+main{max-width:720px;margin:auto;padding:25px 17px 30px}
+.welcome{text-align:center;padding:35px 0 25px}
+.welcome h1{font-size:32px;margin:0 0 10px}
+.welcome p{color:#64748b;line-height:1.6}
+.blue{color:#2563eb}
+.tools{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:13px;margin:25px 0;
+}
+.tool{
+ background:white;border:1px solid #e5eaf2;
+ border-radius:16px;padding:19px 14px;
+ text-align:left;cursor:pointer;color:#172033;
+ transition:.2s;
+}
+.tool:active{transform:scale(.97)}
+.tool .emoji{font-size:25px}
+.tool b{display:block;margin:11px 0 5px;font-size:15px}
+.tool small{color:#8490a3}
+#chat{display:flex;flex-direction:column;gap:13px}
+.msg{
+ padding:14px 16px;border-radius:16px;
+ max-width:90%;line-height:1.6;
+ white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.user{background:#2563eb;color:white;align-self:flex-end}
+.bot{background:white;border:1px solid #e5eaf2;align-self:flex-start}
+.composer{
+ background:white;border:1px solid #dce3ed;
+ border-radius:18px;padding:14px;margin-top:22px;
+ box-shadow:0 5px 20px #1e293b0a;
+}
+textarea{
+ width:100%;border:0;outline:0;resize:none;
+ font:16px Arial;color:#172033;background:transparent;
+ min-height:48px;
+}
+.bar{display:flex;align-items:center;justify-content:space-between}
+.bar small{color:#94a3b8;font-size:11px}
+.send{
+ background:#2563eb;color:white;border:0;
+ border-radius:12px;padding:11px 17px;
+ font-weight:bold;cursor:pointer;
+}
+footer{
+ text-align:center;color:#94a3b8;font-size:12px;
+ padding:30px 10px;line-height:2;
+ background:white;border-top:1px solid #e5eaf2;
+}
+footer strong{color:#2563eb}
+@media(max-width:400px){
+ .welcome h1{font-size:27px}
+ .tool{padding:14px 11px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">M</div>
+ <div class="brand">
+  <h2>MAVI AI</h2>
+  <small>Your Smart AI Assistant</small>
+ </div>
+ <button class="menu" onclick="alert('More features coming soon!')">☰</button>
+</header>
 
+<main>
+ <section class="welcome" id="welcome">
+  <h1>Hello! <span class="blue">नमस्ते</span> 👋</h1>
+  <p>What can I help you with today?<br>
+  आज मैं आपकी क्या मदद कर सकता हूँ?</p>
+  <p style="color:#64748b;font-size:13px">
+   Founded & Led by <strong style="color:#2563eb">Shiva Mavi</strong>
+  </p>
+ </section>
 
- section id="chat"></section>
+ <section class="tools">
+  <button class="tool" onclick="suggest('Hello MAVI AI!')">
+   <div class="emoji">💬</div>
+   <b>AI Chat</b><small>Ask anything / कुछ भी पूछें</small>
+  </button>
+  <button class="tool" onclick="suggest('Give me creative image ideas')">
+   <div class="emoji">🎨</div>
+   <b>Image Studio</b><small>Create amazing images</small>
+  </button>
+  <button class="tool" onclick="suggest('Help me with my studies')">
+   <div class="emoji">📚</div>
+   <b>Study AI</b><small>Learn something new</small>
+  </button>
+  <button class="tool" onclick="suggest('Teach me HTML coding')">
+   <div class="emoji">💻</div>
+   <b>Coding AI</b><small>Learn programming</small>
+  </button>
+ </section>
+
+ <section id="chat"></section>
 
  <div class="composer">
   <textarea id="message" rows="2"
-   placeholder="MAVI AI से कुछ पूछें..."></textarea>
-  <div class="bottom">
-   <small>आपका AI Assistant</small>
-   <button onclick="sendMessage()">Send ➤</button>
+   placeholder="Message MAVI AI... / यहाँ लिखें"></textarea>
+  <div class="bar">
+   <small>✦ Your AI Assistant</small>
+   <button class="send" onclick="sendMessage()">Send ↑</button>
   </div>
  </div>
 </main>
 
-<footer>MAVI AI © 2026 | Made with ❤️</footer>
+<footer>
+ MAVI AI © 2026<br>
+ <strong>Founder & CEO: Shiva Mavi</strong><br>
+ Made with ❤️
+</footer>
 
 <script>
 function suggest(text){
  document.getElementById('message').value=text;
  sendMessage();
 }
-
 function sendMessage(){
  const input=document.getElementById('message');
  const text=input.value.trim();
  if(!text)return;
-
  document.getElementById('welcome').style.display='none';
-
  const chat=document.getElementById('chat');
-
- function addMessage(content,type){
-  const div=document.createElement('div');
-  div.className='msg '+type;
-  div.textContent=content;
-  chat.appendChild(div);
+ function add(content,type){
+  const d=document.createElement('div');
+  d.className='msg '+type;
+  d.textContent=content;
+  chat.appendChild(d);
  }
-
- addMessage(text,'user');
+ add(text,'user');
  input.value='';
-
- let answer='नमस्ते! मैं MAVI AI हूँ। अभी मेरा Demo Mode चल रहा है। असली AI जवाब पाने के लिए हमें सुरक्षित AI API कनेक्शन जोड़ना होगा।';
-
- addMessage(answer,'bot');
+ add('नमस्ते! मैं MAVI AI हूँ। मेरा नया डिजाइन तैयार है। असली AI Chat जल्द जोड़ा जाएगा। Hello! I am MAVI AI. Real AI connection is coming soon.','bot');
 }
+document.getElementById('message').addEventListener('keydown',function(e){
+ if(e.key==='Enter'&&!e.shiftKey){
+  e.preventDefault();sendMessage();
+ }
+});
 </script>
 </body>
 </html>
